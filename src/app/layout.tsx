@@ -4,6 +4,7 @@ import "./globals.css";
 import { SkipToContent } from "@/components/layout/skip-to-content";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { FloatingContactDock } from "@/components/layout/floating-contact-dock";
 import { ScrollProgressBar } from "@/components/ui/scroll-progress-bar";
 import { JsonLd } from "@/components/seo/json-ld";
 import { constructMetadata } from "@/lib/seo/metadata";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <FloatingContactDock />
       </body>
     </html>
   );

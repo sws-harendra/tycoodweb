@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/services/cab-booking", priority: 0.9, freq: "weekly" },
     { path: "/services/parking", priority: 0.9, freq: "weekly" },
     { path: "/services/logistics", priority: 0.9, freq: "weekly" },
+    { path: "/online-truck", priority: 0.9, freq: "weekly" },
     { path: "/services/mechanic", priority: 0.9, freq: "weekly" },
     { path: "/partner", priority: 0.8, freq: "monthly" },
     { path: "/about", priority: 0.7, freq: "monthly" },

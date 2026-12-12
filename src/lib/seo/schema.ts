@@ -88,7 +88,20 @@ export function buildServiceSchema(params: {
   description: string;
   path: string;
   serviceType: string;
+  areasServed?: string[];
+  offerings?: string[];
 }): JsonLdNode {
+  const areaServedNodes =
+    params.areasServed && params.areasServed.length > 0
+      ? params.areasServed.map((area) => ({
+          "@type": area === "India" ? "Country" : area === "Bihar" ? "State" : "City",
+          name: area,
+        }))
+      : {
+          "@type": "City",
+          name: `${siteConfig.city}, ${siteConfig.state}`,
+        };
+
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -99,10 +112,43 @@ export function buildServiceSchema(params: {
     provider: {
       "@id": `${siteConfig.url}/#organization`,
     },
-    areaServed: {
-      "@type": "City",
-      name: `${siteConfig.city}, ${siteConfig.state}`,
-    },
+    areaServed: areaServedNodes,
+    ...(params.offerings && params.offerings.length > 0
+      ? {
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: `${params.serviceType} Options`,
+            itemListElement: params.offerings.map((item) => ({
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: item,
+              },
+            })),
+          },
+        }
+      : {}),
+  };
+}
+
+export function buildHowToSchema(params: {
+  name: string;
+  description: string;
+  path: string;
+  steps: { name: string; text: string }[];
+}): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: params.name,
+    description: params.description,
+    url: new URL(params.path, siteConfig.url).toString(),
+    step: params.steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+    })),
   };
 }
 

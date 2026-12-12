@@ -158,6 +158,15 @@ h3,
   }
 }
 
+@keyframes tycood-route-flow {
+  0% {
+    stroke-dashoffset: 64;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
 .animate-tycood-marquee {
   @media (prefers-reduced-motion: no-preference) {
     animation: tycood-marquee 28s linear infinite;
@@ -219,6 +228,12 @@ h3,
 .animate-tycood-scan {
   @media (prefers-reduced-motion: no-preference) {
     animation: tycood-scan-sweep 4.5s ease-in-out infinite;
+  }
+}
+
+.animate-tycood-route {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: tycood-route-flow 2.8s linear infinite;
   }
 }
 

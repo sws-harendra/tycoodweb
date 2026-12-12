@@ -252,14 +252,14 @@ export function MobileNavMenu() {
                 style={{ transitionDelay: visible ? "160ms" : "0ms" }}
               >
                 <Link
-                  href="/partner"
+                  href="/online-truck"
                   onClick={closeMenu}
                   className="font-display flex min-h-11 items-baseline gap-3 text-2xl font-black tracking-tight text-foreground transition-colors hover:text-brand"
                 >
                   <span className="w-6 text-right font-mono text-xs font-semibold text-slate-400">
                     03.
                   </span>
-                  <span>PARTNER</span>
+                  <span>ONLINE TRUCK</span>
                 </Link>
               </li>
 
@@ -271,14 +271,14 @@ export function MobileNavMenu() {
                 style={{ transitionDelay: visible ? "210ms" : "0ms" }}
               >
                 <Link
-                  href="/about"
+                  href="/partner"
                   onClick={closeMenu}
                   className="font-display flex min-h-11 items-baseline gap-3 text-2xl font-black tracking-tight text-foreground transition-colors hover:text-brand"
                 >
                   <span className="w-6 text-right font-mono text-xs font-semibold text-slate-400">
                     04.
                   </span>
-                  <span>ABOUT</span>
+                  <span>PARTNER</span>
                 </Link>
               </li>
 
@@ -290,12 +290,31 @@ export function MobileNavMenu() {
                 style={{ transitionDelay: visible ? "260ms" : "0ms" }}
               >
                 <Link
-                  href="/contact"
+                  href="/about"
                   onClick={closeMenu}
                   className="font-display flex min-h-11 items-baseline gap-3 text-2xl font-black tracking-tight text-foreground transition-colors hover:text-brand"
                 >
                   <span className="w-6 text-right font-mono text-xs font-semibold text-slate-400">
                     05.
+                  </span>
+                  <span>ABOUT</span>
+                </Link>
+              </li>
+
+              <li
+                className={cn(
+                  "motion-safe:transition-all motion-safe:duration-300",
+                  visible ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"
+                )}
+                style={{ transitionDelay: visible ? "310ms" : "0ms" }}
+              >
+                <Link
+                  href="/contact"
+                  onClick={closeMenu}
+                  className="font-display flex min-h-11 items-baseline gap-3 text-2xl font-black tracking-tight text-foreground transition-colors hover:text-brand"
+                >
+                  <span className="w-6 text-right font-mono text-xs font-semibold text-slate-400">
+                    06.
                   </span>
                   <span>CONTACT</span>
                 </Link>

@@ -4,6 +4,7 @@ export const leadInterestValues = [
   "cab-booking",
   "parking",
   "logistics",
+  "online-truck",
   "mechanic",
   "partner",
 ] as const;
@@ -46,6 +47,7 @@ export const LEAD_INTEREST_LABELS: Record<(typeof leadInterestValues)[number], s
   "cab-booking": "Cab Booking",
   parking: "Parking Services",
   logistics: "Logistics & Tempo",
+  "online-truck": "Online Truck Booking",
   mechanic: "Mechanic & Car Care",
   partner: "Partner / Fleet",
 };
